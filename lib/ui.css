@@ -1,0 +1,114 @@
+/*
+  This file is part of CPEE-PAGE-PREVIEW.
+
+  CPEE-PAGE-PREVIEW is free software: you can redistribute it and/or modify it
+  under the terms of the GNU Lesser General Public License as published by the
+  Free Software Foundation, either version 3 of the License, or (at your
+  option) any later version.
+
+  CPEE-PAGE-PREVIEW is distributed in the hope that it will be useful, but
+  WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License
+  for more details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-PAGE-PREVIEW (file LICENSE in the main directory). If not,
+  see <http://www.gnu.org/licenses/>.
+*/
+
+/* The page (index.html): editor left, preview right. */
+
+[is="x-ui-"] ui-rest > ui-content > ui-area.editor,
+[is="x-ui-"] ui-rest > ui-content > ui-area.preview {
+  flex: 1 1 0%;
+  min-width: 15em;
+}
+
+/* editor: the html takes the height that the data (room for three values,
+   more scroll) and the buttons leave */
+ui-area.editor:not(.inactive) {
+  display: flex;
+  flex-direction: column;
+}
+ui-area.editor > .file:not(.active) {
+  display: none;
+}
+ui-area.editor > .file,
+ui-area.editor > .file > .form,
+ui-area.editor > .file > .form > .relaxngui_table,
+ui-area.editor [data-relaxngui-path=" > page > html[data-main]"] {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+ui-area.editor [data-relaxngui-path=" > page > html[data-main]"] > .relaxngui_row {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: stretch;
+}
+/* no name and arrow in front of the html, the tab shows the name */
+ui-area.editor [data-relaxngui-path=" > page > html[data-main]"] > .relaxngui_row > label,
+ui-area.editor [data-relaxngui-path=" > page > html[data-main]"] > .relaxngui_row > span {
+  display: none;
+}
+ui-area.editor [data-relaxngui-path=" > page > html[data-main]"] > .relaxngui_row > ol[contenteditable] {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+/* data (below the html of every file): room for three values, only the
+   entries scroll */
+ui-area.editor .file > .data {
+  flex: none;
+  border-top: 1pt solid var(--x-ui-border-color, #a1a1a1); /* as the borders of uidash */
+  /* the line goes through the 1em padding of the area (global ui.css), up to
+     the separator */
+  margin-inline: -1em;
+  padding-inline: 1em;
+  /* 1em above and below the line */
+  margin-top: 1em;
+  padding-top: 1em;
+  --data-stripe-light: var(--relaxngui-stripe-light);
+  --data-stripe-dark: var(--relaxngui-stripe-dark);
+}
+/* the box of the data is dark: the first element of a schema is light in
+   relaxngui, so light and dark are swapped */
+ui-area.editor .file > .data [data-relaxngui-path=" > page > data[data-main]"] {
+  --relaxngui-stripe-light: var(--data-stripe-dark);
+  --relaxngui-stripe-dark: var(--data-stripe-light);
+  border-bottom: 0.5em solid var(--data-stripe-light);
+}
+ui-area.editor [data-relaxngui-path=" > page > data[data-main]"] > .relaxngui_entries {
+  height: calc(3 * 2em); /* an entry is 1.97em high */
+  overflow-y: auto;
+}
+ui-area.editor .buttons {
+  flex: none;
+  display: flex;
+  gap: 0.5em;
+  padding-top: 1em;
+}
+
+/* preview: the page fills the area, without border */
+ui-area.preview:not(.inactive) {
+  display: flex;
+}
+ui-area.preview > iframe {
+  flex: 1 1 auto;
+  border: 0;
+}
+/* while the separator is dragged (uidash sets drag-in-progress), the iframe
+   must not swallow the pointer events */
+body.drag-in-progress iframe {
+  pointer-events: none;
+}
+
+/* dialogues without a visible target point here, the top of the page */
+#dialogue_anchor {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+}

@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+/*
+  This file is part of CPEE-PAGE-PREVIEW.
+
+  CPEE-PAGE-PREVIEW is free software: you can redistribute it and/or modify it
+  under the terms of the GNU Lesser General Public License as published by the
+  Free Software Foundation, either version 3 of the License, or (at your
+  option) any later version.
+
+  CPEE-PAGE-PREVIEW is distributed in the hope that it will be useful, but
+  WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License
+  for more details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-PAGE-PREVIEW (file LICENSE in the main directory). If not,
+  see <http://www.gnu.org/licenses/>.
+*/
+
+// Scaffolds or updates a page preview ui in a directory, like `cpee cpui DIR`.
+//
+// The page loads its libs from /js_libs/, so DIR has to be served as the
+// document root (or DIR/js_libs/ has to be reachable at /js_libs/).
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const PKG = path.join(__dirname, '..');
+const OWN = ['index.html', 'lib', 'examples'];
+
+// files for DIR/js_libs/: name -> absolute path in node_modules
+function js_libs() {
+  const libs = {};
+  libs['jquery.min.js'] = path.join(path.dirname(require.resolve('jquery')), 'jquery.min.js');
+  for (const dep of ['uidashjs', 'relaxnguijs']) {
+    const pj = require.resolve(dep + '/package.json');
+    for (const f of require(pj).files) {
+      const src = path.join(path.dirname(pj), f);
+      if (fs.existsSync(src) && fs.statSync(src).isFile()) libs[f] = src;
+    }
+  }
+  return libs;
+}
+
+function cpui(dir) {
+  const update = fs.existsSync(dir);
+  fs.mkdirSync(path.join(dir, 'js_libs'), { recursive: true });
+  for (const f of OWN) {
+    fs.cpSync(path.join(PKG, f), path.join(dir, f), { recursive: true, force: true });
+  }
+  for (const [name, src] of Object.entries(js_libs())) {
+    fs.copyFileSync(src, path.join(dir, 'js_libs', name));
+  }
+  if (update) console.log('Directory already exists, updated.');
+}
+
+const [cmd, arg] = process.argv.slice(2);
+if (cmd === 'cpui' && arg) {
+  cpui(arg);
+} else {
+  console.log(
+    'Usage: cpee-page-preview cpui DIR\n' +
+    '\n' +
+    '  cpui DIR   copies the ui (index.html, lib, examples) and its libs (js_libs)\n' +
+    '             to DIR. If DIR exists, everything is overwritten with the\n' +
+    '             current version.\n'
+  );
+  process.exit(cmd ? 1 : 0);
+}

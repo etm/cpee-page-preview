@@ -1,0 +1,24 @@
+<!--
+  This file is part of CPEE-PAGE-PREVIEW.
+
+  CPEE-PAGE-PREVIEW is free software: you can redistribute it and/or modify it
+  under the terms of the GNU Lesser General Public License as published by the
+  Free Software Foundation, either version 3 of the License, or (at your
+  option) any later version.
+
+  CPEE-PAGE-PREVIEW is distributed in the hope that it will be useful, but
+  WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License
+  for more details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-PAGE-PREVIEW (file LICENSE in the main directory). If not,
+  see <http://www.gnu.org/licenses/>.
+-->
+
+<!-- the html of a file (the page or an include), one form per tab -->
+<element name="page" rngui:version="1.2" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" xmlns:rngui="http://rngui.org">
+  <element name="html" rngui:label="Page">
+    <text rngui:label="A frame (full html document) or a worklist form (html fragment)"/>
+  </element>
+</element>

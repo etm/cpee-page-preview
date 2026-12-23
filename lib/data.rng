@@ -1,0 +1,29 @@
+<!--
+  This file is part of CPEE-PAGE-PREVIEW.
+
+  CPEE-PAGE-PREVIEW is free software: you can redistribute it and/or modify it
+  under the terms of the GNU Lesser General Public License as published by the
+  Free Software Foundation, either version 3 of the License, or (at your
+  option) any later version.
+
+  CPEE-PAGE-PREVIEW is distributed in the hope that it will be useful, but
+  WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License
+  for more details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-PAGE-PREVIEW (file LICENSE in the main directory). If not,
+  see <http://www.gnu.org/licenses/>.
+-->
+
+<!-- the data the page gets as cpee.data, one form shared by all tabs -->
+<element name="page" rngui:version="1.2" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" xmlns:rngui="http://rngui.org">
+  <element name="data" rngui:header="Data (cpee.data)">
+    <zeroOrMore rngui:label="Add Value">
+      <element rngui:label="Name" rngui:labeltype="xml">
+        <anyName rngui:unique="true"/>
+        <data type="string" rngui:label="Value"/>
+      </element>
+    </zeroOrMore>
+  </element>
+</element>

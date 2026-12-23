@@ -1,0 +1,68 @@
+<!--
+  This file is part of CPEE-PAGE-PREVIEW.
+
+  The container worklist forms are shown in, the same as ui/container.html of
+  cpee-worklist (keep them in sync).
+-->
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Container</title>
+
+    <!-- libs, do not modify. When local than load local libs. -->
+    <script type="text/javascript" src="/js_libs/jquery.min.js"></script>
+    <script type="text/javascript" src="/js_libs/uidash_util.js"></script>
+    <script type="text/javascript" src="/js_libs/strftime.min.js"></script>
+    <script type="text/javascript" src="/js_libs/marked.min.js"></script>
+
+    <script>
+      function load_script(src) {
+        // Initialize scripts queue
+        if (load_script.scripts === undefined) {
+          load_script.scripts = [];
+          load_script.index = -1;
+          load_script.loading = false;
+          load_script.next = function() {
+            if (load_script.loading) return;
+
+            // Load the next queue item
+            load_script.loading = true;
+            var item = load_script.scripts[++load_script.index];
+            var head = document.getElementsByTagName('head')[0];
+            var script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = item.src;
+            // When complete, start next item in queue and resolve this item's promise
+            script.onload = () => {
+              load_script.loading = false;
+              if( load_script.index < load_script.scripts.length - 1 ) load_script.next();
+              item.resolve();
+            };
+            head.appendChild(script);
+          };
+        };
+
+        // Adding a script to the queue
+        if (src) {
+          // Check if already added
+          for (var i=0; i < load_script.scripts.length; i++) {
+              if( load_script.scripts[i].src == src ) return load_script.scripts[i].promise;
+          }
+          // Add to the queue
+          var item = { src: src };
+          item.promise = new Promise(resolve => {item.resolve = resolve;});
+          load_script.scripts.push(item);
+          load_script.next();
+        }
+
+        // Return the promise of the last queue item
+        return load_script.scripts[ load_script.scripts.length - 1 ].promise;
+      };
+    </script>
+
+    <link rel="stylesheet" href="container.css" type="text/css"/>
+  </head>
+  <body is='x-ui-'></body>
+</html>

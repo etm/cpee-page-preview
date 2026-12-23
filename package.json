@@ -1,0 +1,26 @@
+{
+  "name": "cpee-page-preview",
+  "version": "1.0.0",
+  "description": "Edit and preview the pages of cpee-frames (frames) and cpee-worklist (forms) used by the Cloud Process Execution Engine (cpee.org), with test data.",
+  "keywords": ["frames", "worklist", "forms", "preview", "cpee"],
+  "license": "LGPL-3.0-or-later",
+  "author": "Juergen \"eTM\" Mangler <juergen.mangler@gmail.com>",
+  "files": [
+    "index.html",
+    "lib/",
+    "examples/",
+    "bin/",
+    "README.md"
+  ],
+  "bin": {
+    "cpee-page-preview": "bin/cpee-page-preview"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "dependencies": {
+    "jquery": "^4.1.0",
+    "relaxnguijs": "^1.1.14",
+    "uidashjs": "^1.1.8"
+  }
+}

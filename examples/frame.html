@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Frame</title>
+    <script type="text/javascript" src="/js_libs/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cpee.org/out/frames/js/frames.js"></script>
+    <style>
+      body { margin: 0; padding: 1em; font-family: sans-serif; }
+      button { width: 100%; padding: 1em; margin-top: 1em; }
+    </style>
+    <script>
+      document.addEventListener('cpee:message', function (e) {
+        $('p.schaden span').text(cpee.data.schadenssumme);
+        $('p.text span').text(cpee.data.text);
+      }, false);
+    </script>
+  </head>
+  <body>
+    <p class="schaden">Die Schadenssumme beträgt <span></span> Euro.</p>
+    <p class="text">Laut unserem Techniker ist dieses Auto <span></span>.</p>
+    <button onclick="cpee_callback(cpee.callback, { ok: 'ok' })">OK</button>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!--
+  This file is part of CPEE-PAGE-PREVIEW.
+
+  CPEE-PAGE-PREVIEW is free software: you can redistribute it and/or modify it
+  under the terms of the GNU Lesser General Public License as published by the
+  Free Software Foundation, either version 3 of the License, or (at your
+  option) any later version.
+
+  CPEE-PAGE-PREVIEW is distributed in the hope that it will be useful, but
+  WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License
+  for more details.
+
+  You should have received a copy of the GNU Lesser General Public License
+  along with CPEE-PAGE-PREVIEW (file LICENSE in the main directory). If not,
+  see <http://www.gnu.org/licenses/>.
+-->
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Page Preview</title>
+
+    <!-- libs, do not modify. When local than load local libs. -->
+    <script type="text/javascript" src="/js_libs/jquery.min.js"></script>
+    <script type="text/javascript" src="/js_libs/uidash_util.js"></script>
+    <script type="text/javascript" src="/js_libs/uidash.js"></script>
+    <script type="text/javascript" src="/js_libs/uidash_dialogue.js"></script>
+    <script type="text/javascript" src="/js_libs/relaxngui.js"></script>
+
+    <link   rel="stylesheet"      href="/js_libs/uidash.css" type="text/css"/>
+    <link   rel="stylesheet"      href="/js_libs/uidash_dialogue.css" type="text/css"/>
+    <link   rel="stylesheet"      href="/js_libs/relaxngui.css" type="text/css"/>
+
+    <link   rel="stylesheet"      href="/global_ui/ui.css" type="text/css"/>
+
+    <!-- custom stuff, play arround  -->
+    <script type="text/javascript" src="lib/preview.js"></script>
+    <script type="text/javascript" src="lib/ui.js"></script>
+    <link   rel="stylesheet"      href="lib/ui.css" type="text/css"/>
+  </head>
+  <body is="x-ui-">
+    <ui-rest id="main">
+      <ui-tabbar>
+        <ui-before                            ></ui-before>
+        <ui-tab class=""         data-tab="page">Page</ui-tab>
+        <ui-behind                             ></ui-behind>
+        <ui-last                               ><a class="logo" href=".."></a></ui-last>
+      </ui-tabbar>
+      <ui-content>
+        <!-- no data-belongs-to-tab: editor and preview stay for all tabs, the
+             editor shows the file of the active tab -->
+        <ui-area class="editor" style="flex: 1"></ui-area>
+        <ui-resizehandle title="drag to resize"></ui-resizehandle>
+        <ui-area class="preview" style="flex: 1"></ui-area>
+      </ui-content>
+    </ui-rest>
+
+    <!-- the editor of a file (the page or an include) -->
+    <template id="file">
+      <div class="file">
+        <div class="form"></div>
+        <div class="buttons">
+          <button name="save" title="put the html back to its url" disabled>Save</button>
+          <button name="download" hidden disabled>Download</button>
+        </div>
+      </div>
+    </template>
+
+    <div id="dialogue_anchor"></div>
+    <ui-dialogue class="load-failed" data-background="important">
+      <p>Could not load <span class="page"></span>: <span class="reason"></span></p>
+    </ui-dialogue>
+    <ui-dialogue class="no-save" data-background="important" data-positions="bottom-left">
+      <p>The location of the page does not support saving. Download the html to keep it.</p>
+    </ui-dialogue>
+    <ui-dialogue class="external-change" data-background="important">
+      <p><span class="name"></span> was changed elsewhere. Load the new version? Your unsaved changes are lost.</p>
+      <button>load</button>
+    </ui-dialogue>
+    <ui-dialogue class="deleted" data-background="important">
+      <p><span class="name"></span> was deleted elsewhere.</p>
+    </ui-dialogue>
+    <ui-dialogue class="save-failed" data-background="important">
+      <p>Saving failed: <span class="reason"></span></p>
+    </ui-dialogue>
+  </body>
+</html>

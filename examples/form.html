@@ -1,0 +1,19 @@
+<worklist-form-load>
+  $('p.schaden span').text(cpee.data.schadenssumme);
+  $('p.text span').text(cpee.data.text);
+</worklist-form-load>
+
+<p class="schaden">
+  Die Schadenssumme beträgt <span></span> Euro.
+</p>
+<p class="text">
+  Laut unserem Techniker ist dieses Auto <span></span>.
+</p>
+
+<p>
+  <input type="radio" name="ok" value="ok" form="worklist-form" checked/> OK
+  <input type="radio" name="ok" value="nok" form="worklist-form"/> Nicht OK
+</p>
+<p>
+  <input type="submit" value="Submit" form="worklist-form"/>
+</p>
